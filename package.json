@@ -4,6 +4,9 @@
   "description": "Firefox extension that bypasses link shortener interstitials and anti-adblock popups.",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
@@ -12,9 +15,9 @@
     "package": "npm run build && web-ext build --source-dir=dist --artifacts-dir=web-ext-artifacts"
   },
   "devDependencies": {
-    "@types/firefox-webext-browser": "^120.0.0",
-    "esbuild": "^0.25.0",
+    "@types/firefox-webext-browser": "^143.0.1",
+    "esbuild": "^0.28.2",
     "typescript": "^7.0.2",
-    "web-ext": "^8.3.0"
+    "web-ext": "^10.8.0"
   }
 }
