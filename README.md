@@ -1,5 +1,7 @@
 # Link Unveil
 
+[![Build](https://github.com/agungdh/link-unveil/actions/workflows/build.yml/badge.svg)](https://github.com/agungdh/link-unveil/actions/workflows/build.yml)
+
 Firefox extension that bypasses link-shortener interstitials — including the
 "disable your adblocker to continue" popups — and reveals the real destination.
 
