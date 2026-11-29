@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Link Unveil</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #0f172a;
+        --panel: #1e293b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-strong: #3b82f6;
+        --border: #334155;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 16px;
+        background: var(--bg);
+        color: var(--text);
+        font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 0.01em;
+      }
+
+      h2 {
+        margin: 0 0 6px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .badge {
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .badge[data-state="active"] {
+        background: rgba(96, 165, 250, 0.15);
+        color: var(--accent);
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+      }
+
+      .row:last-of-type {
+        border-bottom: 0;
+      }
+
+      .row span {
+        color: var(--text);
+      }
+
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent-strong);
+      }
+
+      .destination {
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--panel);
+      }
+
+      .url {
+        margin: 0 0 10px;
+        min-height: 34px;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        word-break: break-all;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      button {
+        flex: 1;
+        padding: 7px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover:not(:disabled) {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      button.primary {
+        border-color: var(--accent-strong);
+        background: var(--accent-strong);
+        color: #fff;
+      }
+
+      button.primary:hover:not(:disabled) {
+        background: #2563eb;
+        color: #fff;
+      }
+
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Link Unveil</h1>
+      <span id="status" class="badge" data-state="idle">Loading…</span>
+    </header>
+
+    <main>
+      <label class="row">
+        <span>Enabled</span>
+        <input id="enabled" type="checkbox" />
+      </label>
+      <label class="row">
+        <span>Hide anti-adblock overlays</span>
+        <input id="hideOverlays" type="checkbox" />
+      </label>
+      <label class="row">
+        <span>Auto-click continue</span>
+        <input id="autoContinue" type="checkbox" />
+      </label>
+      <label class="row">
+        <span>Auto-redirect</span>
+        <input id="autoRedirect" type="checkbox" />
+      </label>
+
+      <section class="destination">
+        <h2>Detected destination</h2>
+        <p id="destination" class="url">—</p>
+        <div class="actions">
+          <button id="unveil" type="button">Unveil</button>
+          <button id="open" type="button" class="primary" disabled>Open</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

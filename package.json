@@ -1,14 +1,20 @@
 {
   "name": "link-unveil",
-  "version": "1.0.0",
-  "description": "",
-  "main": "dist/index.js",
+  "version": "0.1.0",
+  "description": "Firefox extension that bypasses link shortener interstitials and anti-adblock popups.",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "build": "tsc"
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "start": "npm run build && web-ext run --source-dir=dist",
+    "package": "npm run build && web-ext build --source-dir=dist --artifacts-dir=web-ext-artifacts"
   },
-  "dependencies": {},
   "devDependencies": {
-    "typescript": "^6.0.3"
-  },
-  "private": true
+    "@types/firefox-webext-browser": "^120.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^6.0.3",
+    "web-ext": "^8.3.0"
+  }
 }
