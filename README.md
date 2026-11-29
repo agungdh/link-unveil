@@ -14,7 +14,7 @@ Firefox extension that bypasses link-shortener interstitials — including the
 
 ## Development
 
-Requires Node.js 20+ and Firefox 142+ (`strict_min_version` in the manifest,
+Requires Node.js 24+ and Firefox 142+ (`strict_min_version` in the manifest,
 needed for `data_collection_permissions`).
 
 ```bash
